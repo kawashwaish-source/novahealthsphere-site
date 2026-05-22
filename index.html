@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Nova Health Sphere — Healthcare Transformation Consulting</title>
+<meta name="description" content="Nova Health Sphere is a healthcare consulting firm partnering with hospitals, health systems, and national frameworks to design solutions that build long-term resilience and sustainable growth." />
+<meta name="theme-color" content="#0a3a5e" />
+
+<!-- Open Graph -->
+<meta property="og:title" content="Nova Health Sphere — Healthcare Transformation Consulting" />
+<meta property="og:description" content="A committed partner for those ready to change health and health care profoundly for the better." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://novahealthsphere.com" />
+
+<!-- Favicon -->
+<link rel="icon" href="logo.png" />
+
+<!-- Fonts: Fraunces (serif display) + Inter Tight (sans body) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&family=Inter+Tight:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --navy:          #0a3a5e;
+    --navy-deep:     #062a47;
+    --teal:          #2bb3c0;
+    --teal-light:    #6ed0d8;
+    --sky:           #3b9bd9;
+    --bg:            #fafbfc;
+    --bg-cream:      #f4f1ec;
+    --ink:           #0f1f2e;
+    --ink-soft:      #3a4a5a;
+    --muted:         #6b7a89;
+    --line:          #e3e8ee;
+    --white:         #ffffff;
+
+    --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+    --sans:  'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+
+    --max:    1240px;
+    --gutter: clamp(20px, 4vw, 56px);
+    --radius: 4px;
+  }
+
+  *,*::before,*::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: var(--sans);
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.55;
+    font-size: 17px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+  /* ===== HEADER / NAV ===== */
+  .site-header {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid transparent;
+    transition: border-color .3s, background .3s;
+  }
+  .site-header.scrolled {
+    border-bottom-color: var(--line);
+    background: rgba(255,255,255,0.95);
+  }
+  .nav {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 18px var(--gutter);
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 24px;
+  }
+  .nav__brand {
+    display: flex; align-items: center; gap: 12px;
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 19px;
+    color: var(--navy);
+    letter-spacing: -0.01em;
+  }
+  .nav__brand img { height: 80px; width: auto; object-fit: contain; }
+  .nav__links {
+    display: flex; align-items: center; gap: 36px;
+    font-size: 14px; font-weight: 500;
+    color: var(--ink-soft);
+  }
+  .nav__links a {
+    position: relative;
+    padding: 6px 0;
+    transition: color .2s;
+  }
+  .nav__links a::after {
+    content: ''; position: absolute; left: 0; bottom: 0;
+    width: 0; height: 1px; background: var(--teal);
+    transition: width .3s ease;
+  }
+  .nav__links a:hover { color: var(--navy); }
+  .nav__links a:hover::after { width: 100%; }
+  .nav__cta {
+    background: var(--navy);
+    color: var(--white) !important;
+    padding: 11px 22px !important;
+    border-radius: 999px;
+    transition: background .25s, transform .2s !important;
+  }
+  .nav__cta:hover { background: var(--navy-deep); transform: translateY(-1px); }
+  .nav__cta::after { display: none; }
+  .nav__toggle { display: none; }
+
+  @media (max-width: 860px) {
+    .nav__links { display: none; }
+    .nav__toggle {
+      display: flex; flex-direction: column; gap: 5px;
+      width: 32px; height: 32px; align-items: center; justify-content: center;
+    }
+    .nav__toggle span { width: 22px; height: 1.5px; background: var(--navy); }
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 140px var(--gutter) 100px;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse at 70% 30%, rgba(43,179,192,0.12) 0%, transparent 55%),
+      radial-gradient(ellipse at 20% 80%, rgba(59,155,217,0.10) 0%, transparent 50%),
+      var(--bg);
+  }
+
+  .hero__grain {
+    position: absolute; inset: 0; pointer-events: none;
+    opacity: 0.4;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.04 0 0 0 0 0.23 0 0 0 0 0.37 0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* decorative spark — echoes the logo */
+  .hero__spark {
+    position: absolute;
+    right: -120px; top: 8%;
+    width: 540px; height: 540px;
+    opacity: 0.07;
+    transform: rotate(-12deg);
+    pointer-events: none;
+  }
+
+  .hero__inner {
+    position: relative;
+    max-width: var(--max);
+    margin: 0 auto;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  @media (max-width: 980px) {
+    .hero__inner { grid-template-columns: 1fr; gap: 56px; }
+  }
+
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 12px; font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--teal);
+    margin-bottom: 28px;
+  }
+  .eyebrow::before {
+    content: ''; width: 28px; height: 1px; background: var(--teal);
+  }
+
+  h1.hero__title {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(40px, 6.4vw, 78px);
+    line-height: 0.98;
+    letter-spacing: -0.025em;
+    color: var(--navy);
+    margin: 0 0 32px;
+  }
+  h1.hero__title em {
+    font-style: italic;
+    font-weight: 300;
+    background: linear-gradient(120deg, var(--teal) 0%, var(--sky) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .hero__lede {
+    font-size: clamp(17px, 1.4vw, 20px);
+    color: var(--ink-soft);
+    max-width: 540px;
+    line-height: 1.6;
+    margin-bottom: 40px;
+  }
+
+  .hero__cta {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: var(--navy);
+    color: var(--white);
+    padding: 16px 32px;
+    border-radius: 999px;
+    font-weight: 500;
+    font-size: 15px;
+    transition: transform .25s, box-shadow .25s, background .25s;
+    box-shadow: 0 8px 24px rgba(10, 58, 94, 0.18);
+  }
+  .hero__cta:hover {
+    background: var(--navy-deep);
+    transform: translateY(-2px);
+    box-shadow: 0 14px 32px rgba(10, 58, 94, 0.28);
+  }
+  .hero__cta-secondary {
+    margin-left: 20px;
+    color: var(--navy);
+    font-weight: 500;
+    font-size: 15px;
+    border-bottom: 1px solid var(--navy);
+    padding-bottom: 2px;
+    transition: opacity .2s;
+  }
+  .hero__cta-secondary:hover { opacity: 0.65; }
+
+  /* Hero visual — logo composition */
+  .hero__visual {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    max-width: 460px;
+    justify-self: end;
+  }
+  @media (max-width: 980px) {
+    .hero__visual { justify-self: center; max-width: 360px; }
+  }
+  .hero__visual::before {
+    content: '';
+    position: absolute;
+    inset: -30px;
+    background: radial-gradient(circle at center, rgba(43,179,192,0.25) 0%, transparent 70%);
+    filter: blur(40px);
+    z-index: 0;
+  }
+  .hero__visual img {
+    position: relative;
+    width: 100%; height: 100%;
+    object-fit: contain;
+    z-index: 1;
+    animation: float 8s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-12px); }
+  }
+
+  /* ===== VALUE STRIP ===== */
+  .strip {
+    background: var(--navy);
+    color: rgba(255,255,255,0.85);
+    padding: 28px var(--gutter);
+    overflow: hidden;
+  }
+  .strip__inner {
+    max-width: var(--max);
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 24px;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .strip__item { display: flex; align-items: center; gap: 10px; }
+  .strip__dot { width: 6px; height: 6px; border-radius: 50%; background: var(--teal-light); }
+
+  /* ===== SECTIONS ===== */
+  section { padding: clamp(80px, 10vw, 140px) var(--gutter); }
+  .section__inner { max-width: var(--max); margin: 0 auto; }
+
+  .section__head {
+    max-width: 760px;
+    margin-bottom: 72px;
+  }
+  .section__title {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(32px, 4.4vw, 54px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--navy);
+    margin: 18px 0 24px;
+  }
+  .section__title em { font-style: italic; font-weight: 300; color: var(--teal); }
+  .section__sub {
+    color: var(--ink-soft);
+    font-size: 18px;
+    line-height: 1.65;
+  }
+
+  /* About */
+  #about { background: var(--bg-cream); }
+  .about__grid {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  @media (max-width: 900px) {
+    .about__grid { grid-template-columns: 1fr; gap: 48px; }
+  }
+  .about__visual {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .about__visual-img {
+    width: 100%; height: 100%; object-fit: cover;
+  }
+
+  .about__body p {
+    font-size: 18px;
+    line-height: 1.7;
+    color: var(--ink-soft);
+    margin: 0 0 22px;
+  }
+  .about__body p:first-of-type::first-letter {
+    font-family: var(--serif);
+    font-size: 64px;
+    line-height: 1;
+    float: left;
+    padding: 6px 12px 0 0;
+    color: var(--navy);
+    font-weight: 400;
+  }
+
+  .about__quote {
+    margin-top: 40px;
+    padding: 28px 32px;
+    border-left: 3px solid var(--teal);
+    background: rgba(255,255,255,0.7);
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 21px;
+    line-height: 1.45;
+    color: var(--navy);
+  }
+
+  /* Approach / services grid */
+  .approach__grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    margin-top: 24px;
+  }
+  @media (max-width: 900px) {
+    .approach__grid { grid-template-columns: 1fr; }
+  }
+  .card {
+    position: relative;
+    padding: 40px 36px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    transition: transform .3s ease, box-shadow .3s ease, border-color .3s;
+    overflow: hidden;
+  }
+  .card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--teal), var(--sky));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .4s ease;
+  }
+  .card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 48px -16px rgba(10, 58, 94, 0.18);
+    border-color: transparent;
+  }
+  .card:hover::before { transform: scaleX(1); }
+
+  .card__num {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 14px;
+    color: var(--teal);
+    margin-bottom: 16px;
+    letter-spacing: 0.05em;
+  }
+  .card__title {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 1.2;
+    color: var(--navy);
+    margin: 0 0 14px;
+    letter-spacing: -0.01em;
+  }
+  .card__body {
+    color: var(--ink-soft);
+    font-size: 15.5px;
+    line-height: 1.65;
+  }
+
+  /* Capabilities — two-column list */
+  #capabilities { background: var(--navy); color: var(--white); position: relative; overflow: hidden; }
+  #capabilities::before {
+    content: '';
+    position: absolute; right: -200px; bottom: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(43,179,192,0.18) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  #capabilities .section__title { color: var(--white); position: relative; }
+  #capabilities .section__title em { color: var(--teal-light); }
+  #capabilities .section__sub { color: rgba(255,255,255,0.75); }
+  #capabilities .eyebrow { color: var(--teal-light); }
+  #capabilities .eyebrow::before { background: var(--teal-light); }
+
+  .caps {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 4px 60px;
+    position: relative;
+  }
+  @media (max-width: 700px) { .caps { grid-template-columns: 1fr; } }
+  .caps__item {
+    display: flex; align-items: baseline; gap: 18px;
+    padding: 24px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+    font-size: 17px;
+    transition: padding-left .25s;
+  }
+  .caps__item:hover { padding-left: 8px; }
+  .caps__item::before {
+    content: '✦';
+    color: var(--teal-light);
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+  .caps__item strong {
+    font-weight: 500;
+    color: var(--white);
+    font-family: var(--serif);
+    font-size: 19px;
+    margin-right: 6px;
+  }
+  .caps__item span {
+    color: rgba(255,255,255,0.7);
+    font-size: 14.5px;
+  }
+
+  /* Approach — process */
+  #process { background: var(--bg); }
+  .process__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+    margin-top: 24px;
+    position: relative;
+  }
+  @media (max-width: 980px) { .process__grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .process__grid { grid-template-columns: 1fr; } }
+
+  .step {
+    position: relative;
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+  }
+  .step__num {
+    position: absolute; top: -14px; left: 0;
+    background: var(--bg);
+    padding-right: 16px;
+    font-family: var(--serif);
+    font-style: italic;
+    color: var(--teal);
+    font-size: 15px;
+    letter-spacing: 0.05em;
+  }
+  .step__title {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 22px;
+    color: var(--navy);
+    margin: 0 0 12px;
+    letter-spacing: -0.01em;
+  }
+  .step__body {
+    color: var(--ink-soft);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* Contact */
+  #contact {
+    background: linear-gradient(180deg, var(--bg) 0%, var(--bg-cream) 100%);
+    position: relative;
+  }
+  .contact__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  @media (max-width: 900px) {
+    .contact__grid { grid-template-columns: 1fr; gap: 48px; }
+  }
+  .contact__info {
+    font-size: 17px;
+    line-height: 1.7;
+  }
+  .contact__info-row {
+    display: flex; gap: 16px;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .contact__info-row:last-child { border-bottom: none; }
+  .contact__info-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    font-weight: 600;
+    flex-shrink: 0;
+    width: 90px;
+    padding-top: 4px;
+  }
+  .contact__info-value { color: var(--ink); font-weight: 500; }
+  .contact__info-value a:hover { color: var(--teal); }
+
+  .contact__form {
+    background: var(--white);
+    padding: 44px;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    box-shadow: 0 24px 60px -24px rgba(10, 58, 94, 0.12);
+  }
+  .contact__form-title {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 26px;
+    color: var(--navy);
+    margin: 0 0 8px;
+    letter-spacing: -0.01em;
+  }
+  .contact__form-sub {
+    color: var(--muted);
+    font-size: 14.5px;
+    margin-bottom: 28px;
+  }
+  .field { margin-bottom: 20px; }
+  .field label {
+    display: block;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .field input,
+  .field textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--ink);
+    background: var(--bg);
+    transition: border-color .2s, background .2s;
+  }
+  .field textarea { min-height: 120px; resize: vertical; }
+  .field input:focus,
+  .field textarea:focus {
+    outline: none;
+    border-color: var(--teal);
+    background: var(--white);
+  }
+  .submit-btn {
+    width: 100%;
+    background: var(--navy);
+    color: var(--white);
+    padding: 16px 24px;
+    border-radius: 999px;
+    font-weight: 500;
+    font-size: 15px;
+    font-family: inherit;
+    transition: background .25s, transform .2s;
+    margin-top: 8px;
+  }
+  .submit-btn:hover { background: var(--navy-deep); transform: translateY(-1px); }
+
+  /* Footer */
+  footer {
+    background: var(--navy-deep);
+    color: rgba(255,255,255,0.7);
+    padding: 56px var(--gutter) 32px;
+  }
+  .footer__inner {
+    max-width: var(--max);
+    margin: 0 auto;
+    display: flex; flex-wrap: wrap;
+    justify-content: space-between; align-items: center;
+    gap: 24px;
+  }
+  .footer__brand {
+    display: flex; align-items: center; gap: 14px;
+    font-family: var(--serif);
+    font-size: 18px;
+    color: var(--white);
+  }
+  .footer__brand img { width: 36px; height: 36px; }
+  .footer__meta { font-size: 13px; }
+
+  /* Reveal animations */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity .8s ease, transform .8s ease;
+  }
+  .reveal.in {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal:nth-child(2) { transition-delay: .1s; }
+  .reveal:nth-child(3) { transition-delay: .2s; }
+  .reveal:nth-child(4) { transition-delay: .3s; }
+
+  /* Mobile menu */
+  .mobile-menu {
+    position: fixed; top: 0; right: 0;
+    width: 100%; max-width: 360px; height: 100vh;
+    background: var(--white);
+    transform: translateX(100%);
+    transition: transform .35s ease;
+    padding: 80px 36px 36px;
+    z-index: 99;
+    box-shadow: -20px 0 60px rgba(10,58,94,0.15);
+  }
+  .mobile-menu.open { transform: translateX(0); }
+  .mobile-menu a {
+    display: block;
+    padding: 18px 0;
+    font-size: 18px;
+    font-family: var(--serif);
+    color: var(--navy);
+    border-bottom: 1px solid var(--line);
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header" id="header">
+  <nav class="nav">
+    <a href="#top" class="nav__brand">
+      <img src="logo.png" alt="Nova Health Sphere logo" />
+    </a>
+    <div class="nav__links">
+      <a href="#about">About</a>
+      <a href="#approach">Approach</a>
+      <a href="#capabilities">Capabilities</a>
+      <a href="#process">Process</a>
+      <a href="#contact" class="nav__cta">Start a Conversation</a>
+    </div>
+    <button class="nav__toggle" aria-label="Open menu" onclick="document.getElementById('mobileMenu').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="document.getElementById('mobileMenu').classList.remove('open')">About</a>
+  <a href="#approach" onclick="document.getElementById('mobileMenu').classList.remove('open')">Approach</a>
+  <a href="#capabilities" onclick="document.getElementById('mobileMenu').classList.remove('open')">Capabilities</a>
+  <a href="#process" onclick="document.getElementById('mobileMenu').classList.remove('open')">Process</a>
+  <a href="#contact" onclick="document.getElementById('mobileMenu').classList.remove('open')">Contact</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero__grain"></div>
+  <svg class="hero__spark" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path fill="#0a3a5e" d="M50 5 L55 42 L92 38 L60 52 L82 82 L52 60 L40 95 L46 58 L10 72 L38 48 L18 18 L46 42 Z"/>
+  </svg>
+
+  <div class="hero__inner">
+    <div class="reveal in">
+      <div class="eyebrow">Healthcare Transformation Consulting</div>
+      <h1 class="hero__title">
+        Designing the <em>future</em> of health, <em>together</em>.
+      </h1>
+      <p class="hero__lede">
+        Nova Health Sphere partners with health systems and hospitals that are serious about lasting change. We don't hand over a report and move on. We stay through implementation, work alongside your people, and build the habits, structures, and culture that make improvement take root and hold.
+      </p>
+      <div>
+        <a href="#contact" class="hero__cta">
+          Start a conversation
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="#about" class="hero__cta-secondary">Learn more</a>
+      </div>
+    </div>
+    <div class="hero__visual reveal in">
+      <img src="logo.png" alt="Nova Health Sphere mark" />
+    </div>
+  </div>
+</section>
+
+<!-- VALUE STRIP -->
+<div class="strip">
+  <div class="strip__inner">
+    <div class="strip__item"><span class="strip__dot"></span> Health Systems</div>
+    <div class="strip__item"><span class="strip__dot"></span> Hospitals</div>
+    <div class="strip__item"><span class="strip__dot"></span> Regional Networks</div>
+    <div class="strip__item"><span class="strip__dot"></span> National Frameworks</div>
+    <div class="strip__item"><span class="strip__dot"></span> International Engagements</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section__inner">
+    <div class="about__grid">
+      <div class="about__visual reveal">
+        <img class="about__visual-img" src="about-photo.jpg" alt="Healthcare team collaborating around a strategy board" />
+      </div>
+
+      <div class="about__body reveal">
+        <div class="eyebrow">Who We Are</div>
+        <h2 class="section__title">Transformation, <em>rooted in</em> expertise.</h2>
+        <p>
+          We are practitioners, not consultants in the traditional sense. Our advisors have spent careers inside health systems, working through the realities of governance, clinical operations, workforce culture, and the relentless pressure to deliver more with less. We know what good looks like, and we know how rarely it comes from a recommendation sitting in a binder that no one opens six months later.
+        </p>
+        <p>
+          What distinguishes our work is where we choose to stay. Strategy without implementation is just opinion. Our commitment is to stand with your organization through the full arc of change, from the first diagnostic conversation to the moment your teams are leading improvement on their own. We design integrated control structures and continuous improvement cycles that give your leaders the visibility and confidence to sustain what has been built. And because we understand that culture shapes everything, our change management approach goes deeper than process. We address the foundational organizational elements that determine whether people embrace change or quietly wait it out. We help teams reconnect with the meaning behind the work, with the mission, the patient impact, and the professional fulfillment that drew them to healthcare in the first place. Financial outcomes follow. They matter, and we take them seriously. But organizations that lead with purpose build something more durable than those that lead with numbers alone.
+        </p>
+        <div class="about__quote">
+          "We are committed not only to strengthening today's healthcare systems but also to shaping a transformational future rooted in a holistic vision of physical, mental, and spiritual wellness."
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPROACH / SERVICES -->
+<section id="approach">
+  <div class="section__inner">
+    <div class="section__head reveal">
+      <div class="eyebrow">What We Do</div>
+      <h2 class="section__title">A partnership built around <em>your</em> ambitions.</h2>
+      <p class="section__sub">
+        Every engagement begins with listening. From there, we assemble the right team of national and international experts matched precisely to your context, and we co-design solutions that work in the real world. Then we stay to make sure they do. Our role does not end at the recommendation. It ends when your organization is running the improvement on its own.
+      </p>
+    </div>
+
+    <div class="approach__grid">
+      <article class="card reveal">
+        <div class="card__num">— 01</div>
+        <h3 class="card__title">Strategy &amp; System Design</h3>
+        <p class="card__body">
+          Long-range strategy, governance redesign, and organizational architecture that align mission, operations, and the realities of modern care delivery. We build these frameworks to be lived in, not filed away, with implementation planning and leadership alignment embedded from the start so the strategy your team agrees to is the strategy that actually gets executed.
+        </p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card__num">— 02</div>
+        <h3 class="card__title">Quality &amp; Process Improvement</h3>
+        <p class="card__body">
+          Lean, Six Sigma, and accreditation-grade methodologies applied with discipline to reduce variation, raise outcomes, and embed continuous improvement into daily operations. We don't optimize a process and walk away. We build the measurement systems, the accountability structures, and the team capability that keep improvement moving forward long after our engagement closes.
+        </p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card__num">— 03</div>
+        <h3 class="card__title">Policy &amp; Implementation</h3>
+        <p class="card__body">
+          From regional reform to national frameworks: evidence-based policy design, stakeholder alignment, and the on-the-ground execution that makes change stick. Policy is only as good as its adoption. We work through the full implementation cycle, including the human dimensions of change that too often get treated as secondary but are almost always the deciding factor in whether reform takes hold or stalls.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CAPABILITIES -->
+<section id="capabilities">
+  <div class="section__inner">
+    <div class="section__head reveal">
+      <div class="eyebrow">Areas of Expertise</div>
+      <h2 class="section__title">Depth where it <em>matters</em>.</h2>
+      <p class="section__sub">
+        We bring together specialists drawn from across the United States and around the world — each engagement staffed with the experts best suited to your specific challenge.
+      </p>
+    </div>
+
+    <div class="caps reveal">
+      <div class="caps__item"><div><strong>Healthcare Policy.</strong><br><span>National frameworks, regulatory navigation, and reform.</span></div></div>
+      <div class="caps__item"><div><strong>Governance &amp; Leadership.</strong><br><span>Board effectiveness, executive alignment, succession.</span></div></div>
+      <div class="caps__item"><div><strong>Organizational Design.</strong><br><span>Operating models, restructuring, M&amp;A integration.</span></div></div>
+      <div class="caps__item"><div><strong>Quality &amp; Safety.</strong><br><span>Accreditation readiness, patient safety, clinical excellence.</span></div></div>
+      <div class="caps__item"><div><strong>Process Improvement.</strong><br><span>Lean Healthcare, Six Sigma, DMAIC, FMEA.</span></div></div>
+      <div class="caps__item"><div><strong>System Optimization.</strong><br><span>Throughput, capacity, financial sustainability.</span></div></div>
+      <div class="caps__item"><div><strong>Population Health.</strong><br><span>Equity strategy, community partnerships, prevention.</span></div></div>
+      <div class="caps__item"><div><strong>Holistic Wellness.</strong><br><span>Integrated physical, mental, and spiritual approaches.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="section__inner">
+    <div class="section__head reveal">
+      <div class="eyebrow">How We Work</div>
+      <h2 class="section__title">A method that respects <em>complexity</em>.</h2>
+      <p class="section__sub">
+        Healthcare does not yield to off-the-shelf playbooks. Our engagements follow a disciplined arc, and every step is tailored to your culture, your data, and your people. We are deliberate about staying through the hard parts, because that is where most transformations unravel and where our presence makes the difference.
+      </p>
+    </div>
+
+    <div class="process__grid">
+      <div class="step reveal">
+        <div class="step__num">— Phase 01</div>
+        <h3 class="step__title">Discover</h3>
+        <p class="step__body">
+          We listen before we offer anything. Diagnostic interviews, data review, and time spent on the ground surface the real questions underneath the stated ones. We pay as much attention to how your organization feels as to how it functions, because culture shapes everything that follows.
+        </p>
+      </div>
+      <div class="step reveal">
+        <div class="step__num">— Phase 02</div>
+        <h3 class="step__title">Co-Design</h3>
+        <p class="step__body">
+          We bring the right experts alongside yours and build solutions together. No imported playbooks, no frameworks that ignore your reality. The people who will live with the change are the ones who shape it. That is not a gesture toward inclusion. It is how durable change actually gets made.
+        </p>
+      </div>
+      <div class="step reveal">
+        <div class="step__num">— Phase 03</div>
+        <h3 class="step__title">Implement</h3>
+        <p class="step__body">
+          We work alongside your teams through every phase of execution. Change management is not a separate workstream for us. It is woven into every meeting, every training session, and every milestone review. We pay close attention to the fears, the motivations, and the unspoken questions that determine whether a change gets embraced or quietly resisted. We help people reconnect with the mission behind the work, with the impact on patients and on each other, and with the professional fulfillment that comes from being part of something that genuinely improves. When financial outcomes are the initial driver, we honor that. We also know that teams who feel ownership over the why sustain results far longer than those who are simply told what to do differently.
+        </p>
+      </div>
+      <div class="step reveal">
+        <div class="step__num">— Phase 04</div>
+        <h3 class="step__title">Sustain</h3>
+        <p class="step__body">
+          The finish line is not go-live. We build the internal capability, the control structures, and the continuous improvement cycles that allow your organization to carry the work forward independently. Before we close an engagement, your teams are already running the improvement. The dashboards are theirs. The habits are established. The culture has shifted enough that backsliding is the exception, not the rule.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section__inner">
+    <div class="section__head reveal">
+      <div class="eyebrow">Begin the Conversation</div>
+      <h2 class="section__title">Let's discuss what's <em>possible</em>.</h2>
+      <p class="section__sub">
+        Whether you're navigating a complex transformation, preparing for accreditation, or designing the next chapter of your organization — we'd be glad to listen.
+      </p>
+    </div>
+
+    <div class="contact__grid">
+      <div class="contact__info reveal">
+        <div class="contact__info-row">
+          <div class="contact__info-label">Office</div>
+          <div class="contact__info-value">
+            1275 W Park Ave<br>
+            Redlands, CA 92373
+          </div>
+        </div>
+        <div class="contact__info-row">
+          <div class="contact__info-label">Phone</div>
+          <div class="contact__info-value">
+            <a href="tel:+19098486271">(909) 848-6271</a>
+          </div>
+        </div>
+        <div class="contact__info-row">
+          <div class="contact__info-label">Email</div>
+          <div class="contact__info-value">
+            <a href="mailto:kawa@novahealthsphere.com">kawa@novahealthsphere.com</a>
+          </div>
+        </div>
+        <div class="contact__info-row">
+          <div class="contact__info-label">Hours</div>
+          <div class="contact__info-value">
+            By appointment<br>
+            <span style="color: var(--muted); font-weight: 400; font-size: 14px;">National &amp; international engagements</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact__form reveal">
+        <h3 class="contact__form-title">Send us a note</h3>
+        <p class="contact__form-sub">Tell us a little about your organization and what you're hoping to explore.</p>
+
+        <form action="https://formspree.io/f/xnjrdejd" method="POST">
+          <input type="hidden" name="_subject" value="New inquiry from Nova Health Sphere website" />
+          <input type="hidden" name="_next" value="thank-you" />
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" required />
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="_replyto" type="email" required />
+          </div>
+          <div class="field">
+            <label for="org">Organization</label>
+            <input id="org" name="organization" type="text" />
+          </div>
+          <div class="field">
+            <label for="msg">How can we help?</label>
+            <textarea id="msg" name="message" required></textarea>
+          </div>
+          <button type="submit" class="submit-btn">Send Message →</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer__inner">
+    <div class="footer__brand">
+      <img src="logo.png" alt="" />
+      <span>Nova Health Sphere</span>
+    </div>
+    <div class="footer__meta">
+      © <span id="year"></span> Nova Health Sphere. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Header scroll state
+  const header = document.getElementById('header');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 24);
+  });
+
+  // Year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
